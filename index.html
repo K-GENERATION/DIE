@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pou ou, Die</title>
-<meta name="claude:search" content="Yon ti sit Nwèl romantik ki gen yon powèm an kreyòl ayisyen. Une page de couverture avec un paquet cadeau et un bouton pour l'ouvrir, puis une courte lettre en français, puis chaque strophe apparaît l'une après l'autre avec de petits cœurs roses et rouges qui tombent sur fond blanc, une boule de Noël en forme de cœur qui encadre une photo, des polaroïds à côté des strophes, une courte vidéo, des guirlandes lumineuses et une chanson en fond sonore, une dernière page « Joyeux Noël » avec un sapin animé et des étoiles qui scintillent. Une carte de vœux animée, une lettre d'amour numérique pour Noël.">
+<meta name="claude:search" content="Yon ti sit Nwèl romantik ki gen yon powèm an kreyòl ayisyen. Une page de couverture avec un paquet cadeau et un bouton pour l'ouvrir, puis une courte lettre en français, puis chaque strophe s'affiche sur sa propre page, l'une après l'autre, avec de petits cœurs roses et rouges qui tombent sur fond blanc, une boule de Noël en forme de cœur qui encadre une photo, des polaroïds à côté des strophes, une courte vidéo, des guirlandes lumineuses et une chanson en fond sonore, une dernière page « Joyeux Noël » avec un sapin animé et des étoiles qui scintillent. Une carte de vœux animée, une lettre d'amour numérique pour Noël.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
@@ -71,6 +71,11 @@ h1{font:400 clamp(44px,11vw,84px)/1.05 Parisienne,cursive;margin:8px 0 4px;color
 #ctl{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding-bottom:40px}
 #count{display:block;width:100%;text-align:center;font:400 14px Jost,system-ui,sans-serif;color:var(--dim);margin-bottom:4px}
 .no-js-hide{display:none}.js .no-js-hide{display:flex}
+#hero[hidden],#poem[hidden],#end[hidden]{display:none!important}
+body.paged #poem{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-bottom:150px}
+body.paged #poem article{margin:0 auto;width:100%}
+body.paged #ctl{position:fixed;left:0;right:0;bottom:0;z-index:7;padding:28px 72px max(16px,env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(255,255,255,0),#fff 40%)}
+body.full #ctl{display:none}
 
 /* Stanza photos */
 #poem{max-width:1060px}
@@ -96,7 +101,10 @@ figcaption{font:400 24px/1.2 Parisienne,cursive;margin-top:10px;min-height:1.2em
 /* End */
 #end{text-align:center;background:radial-gradient(90% 60% at 50% 40%,#ffe4ec 0%,#fff 70%);padding-bottom:max(80px,env(safe-area-inset-bottom,0px));min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
 #end>*{position:relative;z-index:1}
-#tree{width:min(72vw,330px);height:auto;margin-bottom:10px}
+#tree{width:min(46vw,300px);height:auto}
+.xrow{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,4vw,48px);margin-bottom:18px;flex-wrap:wrap}
+figure.xmas{width:min(40vw,250px);transform:rotate(3deg);padding:8px 8px 22px}
+#end.play figure.xmas{animation:rise 1.2s .4s ease both}
 #topstar{transform-origin:150px 47px;animation:glow 2.2s ease-in-out infinite}
 @keyframes glow{50%{transform:scale(1.18) rotate(8deg)}}
 .orn{animation:tw 1.8s ease-in-out infinite}
@@ -116,7 +124,6 @@ figcaption{font:400 24px/1.2 Parisienne,cursive;margin-top:10px;min-height:1.2em
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="cover" role="dialog" aria-label="Cadeau de Noël">
   <img class="bg" src="media/cover.jpg" alt="">
-  <img class="wm" src="media/li-wm.jpg" alt="">
   <div class="ct"><h2><span class="nm">Die</span>, c'est ton cadeau de Noël chérie</h2><p>Conçu et développé specialement pour toi chérie</p></div>
   <button id="unwrap" type="button">Ouvre-le</button>
 </div>
@@ -169,14 +176,14 @@ figcaption{font:400 24px/1.2 Parisienne,cursive;margin-top:10px;min-height:1.2em
 </header>
 
 <main>
-<section id="poem" class="band" aria-live="polite">
+<section id="poem" class="band" aria-live="polite" hidden>
   <article class="ph2"><figure><img src="media/die-2.jpg" alt="" loading="lazy"></figure><div class="tx"><p><span class="nm">Die</span>, m pap ka ofri w yon vi k konble,</p><p class="men">Men l pap kite plas pou lòt rantre.</p></div></article>
   <article class="ph2"><figure><img src="media/die-3.jpg" alt="" loading="lazy"></figure><div class="tx"><p>M pap toujou la pou ou,</p><p class="men">Men, kwè m chérie, absans mwen pap kite vid.</p></div></article>
   <article class="ph2"><figure><img src="media/die-4.jpg" alt="" loading="lazy"></figure><div class="tx"><p>Ou pap toujou sou pwofil mwen, sou stati m,</p><p class="men">Men w ap nan kè m, w ap pataje vi m.</p></div></article>
   <article class="ph2"><figure><img src="media/die-5.jpg" alt="" loading="lazy"></figure><div class="tx"><p>M pap tout sa w t ap chèche,</p><p>Ou pap tout sa m t ap chèche,</p><p class="men">Men m pap rezon pou w al chèche yon lòt,</p><p class="men">Ou pap rezon pou m al chèche yon lòt.</p></div></article>
-  <article><p> Nou pap meyè egzanp moun ki renmen,</p><p class="men">Men n pap premye lè y ap pale de moun k ap soufri nan lanmou.</p></article>
-  <article><p>M pa konn si m ap toujou anvi genyen w,</p><p class="men">Men m sèten m pap anvi pèdi w.</p></article>
-  <article><p>Nou youn pap tout sa lòt genyen,</p><p class="men">Men nou youn ap tout sa lòt pa vle pèdi.</p><p>Nou pap toujou a sanpousan,</p><p class="men">Men m garanti w li pap etenn pou chaj.</p></article>
+  <article class="ph2"><figure><img src="media/die-8.jpg" alt="" loading="lazy"></figure><div class="tx"><p> Nou pap meyè egzanp moun ki renmen,</p><p class="men">Men n pap premye lè y ap pale de moun k ap soufri nan lanmou.</p></div></article>
+  <article class="ph2"><figure><img src="media/die-9.jpg" alt="" loading="lazy"></figure><div class="tx"><p>M pa konn si m ap toujou anvi genyen w,</p><p class="men">Men m sèten m pap anvi pèdi w.</p></div></article>
+  <article class="ph2"><figure><img src="media/die-10.jpg" alt="" loading="lazy"></figure><div class="tx"><p>Nou youn pap tout sa lòt genyen,</p><p class="men">Men nou youn ap tout sa lòt pa vle pèdi.</p><p>Nou pap toujou a sanpousan,</p><p class="men">Men m garanti w li pap etenn pou chaj.</p></div></article>
   <article class="fin"><h2>Koz…</h2><p>W ap sèl eksè ki pa p nwi m,</p><p>M ap toujou ka pran swen w menm lèm pa g on santim,</p><p>W ap sèl dife ki pap boule m,</p><p>W ap sèl alkòl ki pap soule m.</p><div class="vid"><video src="media/video.mp4" poster="media/video.jpg" controls playsinline preload="metadata"></video></div></article>
   <div id="ctl" class="no-js-hide">
     <span id="count"></span>
@@ -186,8 +193,9 @@ figcaption{font:400 24px/1.2 Parisienne,cursive;margin-top:10px;min-height:1.2em
 </section>
 
 
-<section id="end" class="band">
+<section id="end" class="band" hidden>
   <div id="sparks" aria-hidden="true"></div>
+  <div class="xrow">
   <svg id="tree" viewBox="0 0 300 360" role="img" aria-label="Un sapin de Noël illuminé avec des cadeaux">
     <ellipse cx="150" cy="340" rx="130" ry="12" fill="#d3123a" opacity=".12"/>
     <rect x="137" y="290" width="26" height="40" fill="#7a4a2a"/><rect x="150" y="290" width="13" height="40" fill="#5e3820"/>
@@ -201,6 +209,8 @@ figcaption{font:400 24px/1.2 Parisienne,cursive;margin-top:10px;min-height:1.2em
     <g><rect x="222" y="306" width="50" height="32" fill="#fff" stroke="#f2c4d2"/><rect x="247" y="306" width="25" height="32" fill="#fbe3ea"/><rect x="243" y="306" width="8" height="32" fill="#d3123a"/><rect x="218" y="299" width="58" height="9" fill="#d3123a"/></g>
     <g><rect x="86" y="316" width="34" height="24" fill="#e8457a"/><rect x="99" y="316" width="7" height="24" fill="#fff"/></g>
   </svg>
+  <figure class="xmas"><img src="media/die-7.jpg" alt="" loading="lazy"></figure>
+  </div>
   <h2>Joyeux Noël à toi chérie ❤</h2>
   <p>KG w renmen w</p>
   <p class="sig" id="sig"></p>
@@ -231,10 +241,11 @@ figcaption{font:400 24px/1.2 Parisienne,cursive;margin-top:10px;min-height:1.2em
   $('#cont').addEventListener('click', () => {
     lt.classList.add('gone'); back.hidden = false;
     root.style.overflow = '';
-    if (!n) show(1);
-    st[0].scrollIntoView({block: 'center'});
+    go(0);
   });
   back.addEventListener('click', () => {
+    if (full) { full = false; return render(); }
+    if (cur > 0) return go(cur - 1);
     lt.classList.remove('gone'); back.hidden = true;
     root.style.overflow = 'hidden';
     $('#cont').focus();
@@ -344,31 +355,32 @@ figcaption{font:400 24px/1.2 Parisienne,cursive;margin-top:10px;min-height:1.2em
   const pts = [[30,96],[75,118],[120,128],[165,121],[265,99],[310,92],[355,90],[395,89]];
   $('#bulbs').innerHTML = pts.map(([x, y], i) => `<g class="bulb" style="animation-delay:${(i * .37).toFixed(2)}s"><circle cx="${x}" cy="${y + 8}" r="18" fill="url(#glow)"/><rect x="${x - 2.5}" y="${y - 2}" width="5" height="5" fill="#3a2a1a"/><ellipse cx="${x}" cy="${y + 9}" rx="5" ry="7.5" fill="${cols[i % 4]}"/></g>`).join('');
 
-  /* reveal stanza by stanza */
-  const st = [...document.querySelectorAll('#poem article')];
-  let n = 0;
+  /* pages: 0 = Pou ou Die, 1..S = strofs, S+1 = Joyeux Noël ; full = Konplè */
+  const st = [...document.querySelectorAll('#poem article')], S = st.length;
+  const hero = $('#hero'), poem = $('#poem'), end = $('#end'), vidEl = document.querySelector('video');
   const count = $('#count'), next = $('#next'), all = $('#all');
-  const show = k => {
-    for (let i = 0; i < k; i++) st[i].classList.add('on');
-    n = k;
-    count.textContent = n < st.length ? `${n} / ${st.length}` : '';
-    if (n >= st.length) { next.textContent = 'Kontinye'; all.textContent = 'Li l ankò'; }
-  };
-  const step = () => {
-    if (n >= st.length) { $('#end').scrollIntoView({behavior:'smooth'}); return; }
-    show(n + 1);
-    st[n - 1].scrollIntoView({behavior:'smooth', block:'center'});
-  };
-  $('#open').addEventListener('click', () => { if (!n) show(1); st[0].scrollIntoView({behavior:'smooth', block:'center'}); });
-  next.addEventListener('click', step);
-  all.addEventListener('click', () => {
-    if (n < st.length) return show(st.length);
-    st.forEach(a => a.classList.remove('on')); n = 0; all.textContent = 'Konplè'; show(1);
-    st[0].scrollIntoView({behavior:'smooth', block:'center'});
+  let cur = 0, full = false;
+  function render() {
+    document.body.classList.toggle('full', full);
+    document.body.classList.toggle('paged', !full);
+    hero.hidden = full || cur !== 0;
+    poem.hidden = !full && (cur === 0 || cur === S + 1);
+    end.hidden = !full && cur !== S + 1;
+    st.forEach((a, i) => a.classList.toggle('on', full || cur === i + 1));
+    count.textContent = !full && cur >= 1 && cur <= S ? `${cur} / ${S}` : '';
+    if (vidEl && !vidEl.paused) vidEl.pause();
+    scrollTo(0, 0);
+  }
+  function go(i) { cur = Math.max(0, Math.min(S + 1, i)); full = false; render(); }
+  $('#open').addEventListener('click', () => go(1));
+  next.addEventListener('click', () => go(cur + 1));
+  all.addEventListener('click', () => { full = true; render(); });
+  document.addEventListener('keydown', e => {
+    if (!lt.classList.contains('gone') || full || e.target !== document.body) return;
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft' && cur > 0) go(cur - 1);
   });
-  document.addEventListener('keydown', e => { if ((e.key === 'ArrowRight' || e.key === ' ') && n && e.target === document.body) { e.preventDefault(); step(); } });
-  show(0);
-  count.textContent = 'Peze "Louvri kado a" anlè a';
+  render();
 
   /* snow */
   let burst = () => {};
@@ -404,7 +416,6 @@ figcaption{font:400 24px/1.2 Parisienne,cursive;margin-top:10px;min-height:1.2em
   const op = [[120,135],[175,128],[150,100],[95,205],[135,215],[185,210],[215,198],[75,280],[118,292],[165,296],[210,288],[240,282],[150,170],[110,250],[190,255]];
   $('#orns').innerHTML = op.map(([x, y], i) => `<circle class="orn" cx="${x}" cy="${y}" r="${i % 3 ? 6 : 7.5}" fill="${oc[i % 5]}" stroke="#0002" style="animation-delay:${(i * .23).toFixed(2)}s"/>`).join('');
   $('#sparks').innerHTML = Array.from({length: 22}, (_, i) => `<svg viewBox="0 0 20 20" style="left:${(i * 37 % 97)}%;top:${(i * 53 % 93)}%;animation-delay:${(i * .31).toFixed(2)}s;transform:scale(${(.6 + (i % 4) * .25).toFixed(2)})"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z" fill="${i % 2 ? '#f3c14b' : '#e8457a'}"/></svg>`).join('');
-  const end = $('#end');
   const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { end.classList.add('play'); burst(); io.disconnect(); } }, {threshold: .35});
   io.observe(end);
 }
